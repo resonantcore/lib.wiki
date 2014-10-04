@@ -18,11 +18,13 @@ $results = $db->q(
 );
 ```
 
-That's right. We made it a one-liner! There's no excuse to concatenate strings into your SQL queries ever again.
+That's right. We made it a one-liner! There's no excuse to concatenate strings into your SQL queries ever again. (Yes, our example has whitespace, but you could put it all on one line if need be.)
 
 ### Cross-Site Scripting
 
-Sort of. If you just need to escape markup-free HTML, use `\Resonantcore\Lib\Secure::noHTML()`. If you need to allow some HTML to render, see [HTMLPurifier](http://htmlpurifier.org/). (We use HTMLPurifier in our framework.)
+Sort of. If you just need to escape markup-free HTML, use `\Resonantcore\Lib\Secure::noHTML()`. 
+
+If you need to allow some HTML to render, see [HTMLPurifier](http://htmlpurifier.org/). (We use HTMLPurifier in our framework.)
 
 ### Cross-Site Request Forgery
 
@@ -32,15 +34,16 @@ To generate a token:
 
 ```php
 <form method="post">
-<?php \Resonantcore\Lib\Security\CSRF::insert_token(); ?>
-<!-- ... -->
+    <?php \Resonantcore\Lib\Security\CSRF::insert_token(); ?>
+    <!-- ... -->
+</form>
 ```
 
 Validating the token during form processing is as easy as:
 
 ```php
 if (!empty($_POST) && \Resonantcore\Lib\Security\CSRF::validate_request()) {
-  // Your processing code here
+    // Your processing code here
 }
 ```
 
@@ -52,6 +55,7 @@ For crypto-nerds who want the cliff notes overview of our implementation:
 
 * We use AES (`MCRYPT_RIJNDAEL_128`) in CBC mode
 * We Encrypt-then-MAC (`HMAC-SHA-256`)
+* Encryption and authentication keys are derived from the input key via PBKDF2
 * Our plaintext padding strategy comes from PKCS#7
 * We compare MACs in a Double HMAC construct with a random nonce to eliminate timing side-channels.
 * Our ciphertext outputs are tagged with a version identifier, for future-proofing.
@@ -78,3 +82,7 @@ Coming soon.
 ### LDAP/XPath/etc. Injection
 
 While we probably _should_ consider providing simple APIs for this in the future, we don't currently use these technologies.
+
+### Secure Redirects
+
+Though, you could use urlencode() and our `SafeAES` library to pass destination URLs in an opaque, tamper-resistant way. ;)
