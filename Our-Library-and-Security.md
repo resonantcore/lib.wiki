@@ -60,6 +60,13 @@ For crypto-nerds who want the cliff notes overview of our implementation:
 
 This list is subject to shrink with time.
 
+### Asymmetric Cryptography
+
+If you want to write asymmetric crypto, you're probably setting yourself up for disaster. Use libsodium instead:
+
+* PHP Extension: [libsodium-php](https://github.com/jedisct1/libsodium-php)
+* Native PHP: [Salt](https://github.com/devi/Salt)
+
 ### Cross Site Scripting
 
 As I mentioned before, if you need markup, use [HTMLPurifier](http://htmlpurifier.org/).
@@ -68,4 +75,6 @@ As I mentioned before, if you need markup, use [HTMLPurifier](http://htmlpurifie
 
 Coming soon.
 
-### 
+### LDAP/XPath/etc. Injection
+
+While we probably _should_ consider providing simple APIs for this in the future, we don't currently use these technologies.
