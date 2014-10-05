@@ -11,3 +11,5 @@ require_once "/home/bobsmith/includes/whatever_was_here_before.php";
 ```
 
 Install complete! All of the features will be autoloaded the first time they are used, and will not be loaded if they are not needed. (Our autoloader comes from PSR-4.)
+
+If you'd like to remain up to date with our latest changes/features, instead of uploading files to the aforementioned directory, clone the repository somewhere (`/home/bobsmith/thirdparty/resonantcore/lib` perhaps?) and symlink `/home/bobsmith/includes/resonantcore` to it). Then periodically `git pull` and you'll get the latest features and bugfixes.
