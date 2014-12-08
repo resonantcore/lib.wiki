@@ -49,7 +49,7 @@ if (!empty($_POST) && \Resonantcore\Lib\Security\CSRF::validate_request()) {
 
 ### Authenticated Symmetric Cryptography
 
-Our library, `SafeAES`, provides two simple interfaces (`encrypt($plaintext, $key)` and `decrypt($ciphertext, $key)`) to facilitate authenticated symmetric encryption. If you need to encrypt data in your app (e.g. for data at rest in a remote database table), using this library is **probably** a lot better than trying to roll your own.
+Our library, `SAFE` (formerly `SafeAES`), provides two simple interfaces (`encrypt($plaintext, $key)` and `decrypt($ciphertext, $key)`) to facilitate authenticated symmetric encryption. If you need to encrypt data in your app (e.g. for data at rest in a remote database table), using this library is **probably** a lot better than trying to roll your own.
 
 For crypto-nerds who want the cliff notes overview of our implementation:
 
@@ -57,12 +57,15 @@ For crypto-nerds who want the cliff notes overview of our implementation:
 * We Encrypt-then-MAC (`HMAC-SHA-256`)
 * Encryption and authentication keys are derived from the input key via PBKDF2
 * Our plaintext padding strategy comes from PKCS#7
-* We compare MACs in a Double HMAC construct with a random nonce to eliminate timing side-channels.
+* We compare MACs in constant time.
 * Our ciphertext outputs are tagged with a version identifier, for future-proofing.
 
 ## Security Problems We Don't Solve
 
 This list is subject to shrink with time.
+
+* Cache-timing attacks (patches are being written for PHP 7)
+* Replay attacks (valid IV-ciphertext-MAC pairs will pass validation); application logic is the only way to solve these.
 
 ### Asymmetric Cryptography
 
@@ -85,4 +88,4 @@ While we probably _should_ consider providing simple APIs for this in the future
 
 ### Secure Redirects
 
-Though, you could use urlencode() and our `SafeAES` library to pass destination URLs in an opaque, tamper-resistant way. ;)
+Though, you could use `urlencode()` and our `SAFE` library to pass destination URLs in an opaque, tamper-resistant way. ;)
