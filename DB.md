@@ -44,20 +44,78 @@ foreach($db->q("SELECT id, name, extra FROM table WHERE col = ?", $tainted) as $
 
 ### `col($statement, ...$params)`
 
-Variadic 
+Variadic alias for `$this->single($statement, $params)`.
 
-### `dbQuery($statement, $params)`
+* `$statement` (string) - statement to prepare for execution
+* `...$params` (mixed, optional) - PHP will squash these into an array for you in PHP 5.6
 
-### `insert($table, $map)`
+Returns a string upon success, `false` on failure.
 
-### `iterate($table, $func, $select, $sortby, $descending)`
+#### `dbQuery($statement, $params, $fetch_style)`
 
-### `q($statement, ...$params)`
+Perform a parametrized query by using prepared statements.
 
-### `row($statement, ...$params)`
+* `$statement` (string) - statement to prepare for execution
+* `$params` (array, optional) - parameters to pass to prepared statement
+* `$fetch_style` (int, optional) - PDO constant
 
-### `sanitize($string)`
+Return a 2D array (`[ row, row, row ]`) on success, `false` on failure
 
-### `single($statement, $params)`
+#### `insert($table, $map)`
 
-### `update($table, $changes, $conditions)`
+Generate and execute a parametrized `INSERT INTO` query following the SQL standard to insert a single record.
+
+* `$table` (string) - table name
+* `$map` (array) - `['column_name' => 'desired_value']`
+
+#### `iterate($table, $func, $select, $sortby, $descending)`
+
+Iterate through every row in a table, executing a callback for each row.
+
+* `$table` (string) - Name of the table to operate on
+* `$func` (function) - Execute this on every row
+* `$sortby` (string, optional) - Which column to sort by
+* `$descending` (boolean, optional) - Should we sort up or down?
+
+#### `q($statement, ...$params)`
+
+Variadic shorthand for `$this->dbQuery()`.
+
+* `$statement` (string) - statement to prepare for execution
+* `$params` (array, optional) - parameters to pass to prepared statement
+
+Return a 2D array (`[ row, row, row ]`) on success, `false` on failure
+
+#### `row($statement, ...$params)`
+
+Use this when you only want a single array with a single row rather than an 2D array of rows.
+
+* `$statement` (string) - statement to prepare for execution
+* `$params` (array, optional) - parameters to pass to prepared statement
+
+Return a 1D array (`[ column, column ]`) on success, `false` on failure
+
+#### `sanitize($string)`
+
+Manually escape data for insertion into an SQL query without appending/prepending apostrophes (`'`). **NOT RECOMMENDED FOR MOST USE CASES!** Use `$this->quote()` instead if you need to escape a string.
+
+* `$string` (string) - string to escape
+
+Returns a string.
+
+#### `single($statement, $params)`
+
+Return a single column from a PDO query.
+
+* `$statement` (string) - statement to prepare for execution
+* `$params` (array, optional) - parameters to pass to prepared statement
+
+Returns a string upon success, `false` upon failure.
+
+#### `update($table, $changes, $conditions)`
+
+Generate and run an `UPDATE` query according to the SQL standard.
+
+* `$table` (string) - table name
+* `$changes` (array) - columns to change `['column_name' => 'desired_value']`
+* `$conditions` (array) - conditions for the `WHERE` clause
