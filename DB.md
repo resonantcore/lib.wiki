@@ -1,4 +1,4 @@
-# Resonantcore DB Class
+# Resonant Core DB Class
 
 You can read the [source code](https://github.com/resonantcore/lib/blob/master/src/DB.php) for this class to stay up-to-date on any new features or enhancements we add in the future.
 
@@ -7,8 +7,8 @@ You can read the [source code](https://github.com/resonantcore/lib/blob/master/s
 Parametrized queries are a wonderful security feature, but we've found that refactoring legacy (PHP4 era) code to use PDO tends to be unclean. For example:
 
 ```php
-mysql_connect(/* */);
-mysql_select_db(/* */);
+mysql_connect(/* stuff */);
+mysql_select_db(/* stuff */);
 
 $sql = mysql_query("SELECT id, name, extra FROM table WHERE col = '" . mysql_real_esape_string($tainted) . "'");
 while($r = mysql_fetch_assoc($sql)) {
