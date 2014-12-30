@@ -109,10 +109,11 @@ Generate and execute a parametrized `INSERT INTO` query following the SQL standa
 ##### Usage Example for insert()
 
 ```php
-$db->insert('table', [
+$db->insert('funny_stuff', [
+    'url' => 'https://www.youtube.com/watch?v=uty2zd7qizA'
     'title' => 'Do You Want to Build a Meth Lab?',
     'author' => 'Animeme',
-    'tags' => 'parody, Breaking Bad, Disney, Frozen, music video, animation, comedy
+    'tags' => 'parody, Breaking Bad, Disney, Frozen, music video, animation, comedy'
 ]);
 ```
 
