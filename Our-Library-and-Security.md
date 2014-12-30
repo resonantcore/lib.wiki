@@ -20,6 +20,8 @@ $results = $db->q(
 
 That's right. We made it a one-liner! There's no excuse to concatenate strings into your SQL queries ever again. (Yes, our example has whitespace, but you could put it all on one line if need be.)
 
+[More information about our DB class is available here](DB).
+
 ### Cross-Site Scripting
 
 Sort of. If you just need to escape markup-free HTML, use `\Resonantcore\Lib\Secure::noHTML()`. 
