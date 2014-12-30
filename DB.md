@@ -32,10 +32,23 @@ if ($stmt->execute([$tainted])) {
 We at Resonant Core believe in building secure-by-default APIs that empower developers to write less and do more. Cleaner code is easier to audit, after all. Our `DB` class extends the features of PDO but offers new methods to greatly simplify workflows. In our library, the same code can be written as follows:
 
 ```php
-use \Resonantcore\Lib\DB as Resonant;
+use \Resonantcore\Lib as Resonant;
 $db = new Resonant\DB(/* */);
 
 foreach($db->q("SELECT id, name, extra FROM table WHERE col = ?", $tainted) as $r) {
+    echo $r['id'] . "\t" . $r['name'] . "\t" . $r['extra'] . "\n";
+}
+```
+
+Alternatively (slightly more verbose, functionally equivalent):
+
+```php
+use \Resonantcore\Lib as Resonant;
+$db = new Resonant\DB(/* */);
+
+foreach($db->dbQuery("SELECT id, name, extra FROM table WHERE col = ?", [
+        $tainted
+    ]) as $r) {
     echo $r['id'] . "\t" . $r['name'] . "\t" . $r['extra'] . "\n";
 }
 ```
