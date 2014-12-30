@@ -120,10 +120,23 @@ $db->insert('table', [
 
 Iterate through every row in a table, executing a callback for each row.
 
+##### Parameters for iterate()
+
 * `$table` (string) - Name of the table to operate on
 * `$func` (function) - Execute this on every row
 * `$sortby` (string, optional) - Which column to sort by
 * `$descending` (boolean, optional) - Should we sort up or down?
+
+##### Usage Example for iterate()
+
+```php
+function do_task($row)
+{
+    /* Magic happens! */
+}
+
+$db->iterate('pending_tasks', 'do_task');
+```
 
 #### q()
 
@@ -148,7 +161,7 @@ foreach($db->q("SELECT * FROM table WHERE col_a > ? AND col_b LIKE ?", 16, '%abc
 
 Use this when you only want a single array with a single row rather than an 2D array of rows.
 
-##### Parameters
+##### Parameters for row()
 
 * `$statement` (string) - statement to prepare for execution
 * `...$params` (mixed) - parameters to pass to prepared statement
