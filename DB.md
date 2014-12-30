@@ -55,18 +55,30 @@ foreach($db->dbQuery("SELECT id, name, extra FROM table WHERE col = ?", [
 
 ## Methods
 
-### col()
+#### col()
 
 Variadic alias for `$this->single($statement, $params)`.
+
+##### Parameters for col()
 
 * `$statement` (string) - statement to prepare for execution
 * `...$params` (mixed, optional) - PHP will squash these into an array for you in PHP 5.6
 
 Returns a string upon success, `false` on failure.
 
+##### Usage Example for col()
+
+```php
+if ($db->col("SELECT count(*) FROM table WHERE something = ?", $_GET['something']) > 0) {
+    // Something something complete
+}
+```
+
 #### dbQuery()
 
 Perform a parametrized query by using prepared statements.
+
+##### Parameters for dbQuery()
 
 * `$statement` (string) - statement to prepare for execution
 * `$params` (array, optional) - parameters to pass to prepared statement
@@ -74,12 +86,35 @@ Perform a parametrized query by using prepared statements.
 
 Return a 2D array (`[ row, row, row ]`) on success, `false` on failure
 
+##### Usage Example for dbQuery()
+
+```php
+foreach($db->dbQuery("SELECT * FROM table WHERE col_a > ? AND col_b LIKE ?", [
+    16,
+    '%abc%'
+]) as $row) {
+    var_dump($row);
+}
+```
+
 #### insert()
 
 Generate and execute a parametrized `INSERT INTO` query following the SQL standard to insert a single record.
 
+##### Parameters for insert()
+
 * `$table` (string) - table name
-* `$map` (array) - `['column_name' => 'desired_value']`
+* `$map` (array) - a 1D array containing the columns (and their desired values) to insert
+
+##### Usage Example for insert()
+
+```php
+$db->insert('table', [
+    'title' => 'Do You Want to Build a Meth Lab?',
+    'author' => 'Animeme',
+    'tags' => 'parody, Breaking Bad, Disney, Frozen, music video, animation, comedy
+]);
+```
 
 #### iterate()
 
@@ -94,14 +129,14 @@ Iterate through every row in a table, executing a callback for each row.
 
 Variadic shorthand for `$this->dbQuery()`.
 
-##### Parameters
+##### Parameters for q()
 
 * `$statement` (string) - statement to prepare for execution
 * `$params` (mixed) - parameters to pass to prepared statement
 
 Return a 2D array (`[ row, row, row ]`) on success, `false` on failure.
 
-##### Usage Example
+##### Usage Example for q()
 
 ```php
 foreach($db->q("SELECT * FROM table WHERE col_a > ? AND col_b LIKE ?", 16, '%abc%') as $row) {
@@ -120,7 +155,7 @@ Use this when you only want a single array with a single row rather than an 2D a
 
 Return a 1D array (`[ column, column ]`) on success, `false` on failure.
 
-##### Usage Example
+##### Usage Example for row()
 
 ```php
 if (!empty($_SESSION['userid'])) {
@@ -133,13 +168,13 @@ if (!empty($_SESSION['userid'])) {
 
 Manually escape data for insertion into an SQL query without appending/prepending apostrophes (`'`). **NOT RECOMMENDED FOR MOST USE CASES!** Use `$this->quote()` instead if you need to escape a string.
 
-##### Parameters
+##### Parameters for sanitize()
 
 * `$string` (string) - string to escape
 
 Returns a string.
 
-##### Usage Example
+##### Usage Example for sanitize()
 
 ```php
 echo $db->quote("The Emperor's Secret Formula for Star Wars Dialog");
@@ -150,14 +185,14 @@ echo $db->quote("The Emperor's Secret Formula for Star Wars Dialog");
 
 Return a single column from a PDO query.
 
-##### Parameters
+##### Parameters for single()
 
 * `$statement` (string) - statement to prepare for execution
 * `$params` (array, optional) - parameters to pass to prepared statement
 
 Returns a string upon success, `false` upon failure.
 
-##### Usage Example
+##### Usage Example for single()
 
 ```php
 if ($db->single("SELECT count(*) FROM table WHERE something = ?", ['something darkside']) > 0) {
@@ -169,13 +204,13 @@ if ($db->single("SELECT count(*) FROM table WHERE something = ?", ['something da
 
 Generate and run an `UPDATE` query according to the SQL standard.
 
-##### Parameters
+##### Parameters for update()
 
 * `$table` (string) - table name
 * `$changes` (array) - columns to change `['column_name' => 'desired_value']`
 * `$conditions` (array) - conditions for the `WHERE` clause
 
-##### Usage Example
+##### Usage Example for update()
 
 ```php
 $db->update(
