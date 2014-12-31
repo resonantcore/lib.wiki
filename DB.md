@@ -191,7 +191,7 @@ Returns a string.
 ##### Usage Example for sanitize()
 
 ```php
-echo $db->quote("The Emperor's Secret Formula for Star Wars Dialog");
+echo $db->sanitize("The Emperor's Secret Formula for Star Wars Dialog");
 // The Emperor''s Secret Formula for Star Wars Dialog
 ```
 
