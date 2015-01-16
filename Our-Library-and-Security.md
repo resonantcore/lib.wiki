@@ -48,19 +48,3 @@ if (!empty($_POST) && \Resonantcore\Lib\Security\CSRF::validate_request()) {
     // Your processing code here
 }
 ```
-
-### Cross Site Scripting
-
-As I mentioned before, if you need markup, use [HTMLPurifier](http://htmlpurifier.org/).
-
-### File Uploads
-
-Coming soon.
-
-### LDAP/XPath/etc. Injection
-
-While we probably _should_ consider providing simple APIs for this in the future, we don't currently use these technologies.
-
-### Secure Redirects
-
-Though, you could use `urlencode()` and our `SAFE` library to pass destination URLs in an opaque, tamper-resistant way. ;)
